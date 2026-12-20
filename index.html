@@ -1,41 +1,283 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>AutoCAD Plugins</title>
-  <style>
-    body { font-family: Arial, sans-serif; margin: 40px; background: #f9f9f9; }
-    h1, h2 { color: #2c3e50; }
-    .plugin { background: #fff; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-    footer { margin-top: 40px; font-size: 0.9em; color: #555; }
-    a { color: #2980b9; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>aasfion AutoCAD Plugins — Workflow Automation &amp; Drafting Tools</title>
+  <meta
+    name="description"
+    content="Practical paid AutoCAD plugins by aasfion for batch PDF printing, rail post &amp; picket detailing, boundary trimming, batch title block updates, and wall &amp; footing drafting. Global (USD) and India (UPI/INR) checkout."
+  />
+  <meta property="og:title" content="aasfion AutoCAD Plugins" />
+  <meta
+    property="og:description"
+    content="Speed up repetitive AutoCAD drafting, detailing, and batch plotting tasks with purpose-built plugins by aasfion."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aasfion.github.io/autocad-plugins/" />
+  <meta property="og:image" content="https://aasfion.github.io/autocad-plugins/assets/images/rail-post-1.png" />
+  <meta name="theme-color" content="#080f1d" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23080f1d' stroke='%2322d3ee' stroke-width='2'/%3E%3Cpath d='M9 26 L18 9 L27 26 M12.5 21 H23.5' fill='none' stroke='%2322d3ee' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <h1>AutoCAD Plugins by aasfion</h1>
-  <p>CAD Workflow Automation Specialist | AutoLISP Tools Developer</p>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="aasfion AutoCAD Plugins home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 20 L12 4 L20 20" />
+            <path d="M7.5 14 H16.5" />
+          </svg>
+        </span>
+        <span>
+          aasfion
+          <span class="brand-sub">AutoCAD Plugins</span>
+        </span>
+      </a>
 
-  <div class="plugin">
-    <h2>🔧 Batch Alignment Tool</h2>
-    <p>Automates alignment of multiple CAD entities with modular routines.</p>
-    <a href="downloads/batch-alignment.zip">Download</a>
-  </div>
+      <nav class="main-nav" id="main-nav" aria-label="Primary">
+        <a href="#plugins">Plugins</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#payment-options">Payments</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
 
-  <div class="plugin">
-    <h2>📐 Bounding Box Calculator</h2>
-    <p>Generates bounding boxes for CAD objects with batch-ready scripts.</p>
-    <a href="downloads/bounding-box.zip">Download</a>
-  </div>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-nav">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </header>
 
-  <div class="plugin">
-    <h2>🗂️ Entity Grouping Script</h2>
-    <p>Groups CAD entities for faster workflow automation.</p>
-    <a href="downloads/entity-grouping.zip">Download</a>
-  </div>
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-eyebrow">
+          <span>CAD Workflow Automation</span>
+          <span>&bull;</span>
+          <span id="hero-plugin-count">5 Paid Tools Ready</span>
+        </div>
+        <h1>
+          Automate Repetitive Work in <span class="gradient-text">AutoCAD</span>
+        </h1>
+        <p class="hero-lead">
+          Purpose-built plugins for batch PDF printing, railing &amp; picket detailing, boundary trimming,
+          multi-file title block updates, and wall &amp; footing drafting. Secure checkout for both
+          <strong>Global (USD)</strong> and <strong>India (UPI / INR)</strong> buyers.
+        </p>
+        <div class="hero-actions">
+          <a href="#plugins" class="btn btn-primary">Browse Plugins</a>
+          <a href="https://www.youtube.com/@aasfion" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">YouTube Channel</a>
+        </div>
+        <div class="trust-strip">
+          <span class="trust-item"><span class="trust-dot"></span>Instant digital delivery via payment gateway</span>
+          <span class="trust-item"><span class="trust-dot"></span>Global cards (USD) &amp; India UPI (INR)</span>
+          <span class="trust-item"><span class="trust-dot"></span>Built for real drafting workflows</span>
+        </div>
+      </div>
+    </section>
 
-  <footer>
-    <p>© 2026 aasfion | Contact: aasfion@gmail.com</p>
+    <!-- Plugin Catalog -->
+    <section class="section" id="plugins">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Plugin Catalog</h2>
+            <p>Click any screenshot to enlarge and inspect full features before buying.</p>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <div class="filter-pills" id="filter-pills" role="group" aria-label="Filter plugins by category"></div>
+          <div class="controls-right">
+            <div class="region-switch" role="group" aria-label="Choose pricing currency">
+              <button type="button" class="region-btn active" data-region="both">Both</button>
+              <button type="button" class="region-btn" data-region="global">USD</button>
+              <button type="button" class="region-btn" data-region="india">INR / UPI</button>
+            </div>
+            <div class="search-wrap">
+              <label for="search-input" class="sr-only">Search plugins</label>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input id="search-input" class="search-input" type="search" placeholder="Search plugins..." autocomplete="off" />
+            </div>
+          </div>
+        </div>
+
+        <p class="price-disclaimer">
+          Sample USD &amp; INR prices are displayed as placeholders until live checkout links are configured.
+        </p>
+
+        <div class="plugin-grid" id="plugin-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-header section-header-center">
+          <div>
+            <h2>How Purchase &amp; Download Works</h2>
+            <p>Simple three-step delivery with no public file exposure.</p>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">STEP 01</span>
+            <h3>Choose Your Plugin</h3>
+            <p>Inspect the real AutoCAD screenshots, review features and command details, and pick the tool that fits your workflow.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 02</span>
+            <h3>Pay Securely (Global or India)</h3>
+            <p>Complete payment in USD with international cards/PayPal, or in INR via UPI, NetBanking, or local cards.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 03</span>
+            <h3>Download &amp; Load in AutoCAD</h3>
+            <p>Receive your plugin download link and setup instructions automatically, then load it in AutoCAD using <span class="code-inline">APPLOAD</span> or <span class="code-inline">.bundle</span>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Payment Options -->
+    <section class="section" id="payment-options">
+      <div class="container">
+        <div class="section-header section-header-center">
+          <div>
+            <h2>Payment Options for Global &amp; India Buyers</h2>
+            <p>Pick the checkout option that matches your currency and payment method.</p>
+          </div>
+        </div>
+        <div class="payment-grid">
+          <div class="payment-card global">
+            <h3>Global Checkout (USD)</h3>
+            <div class="payment-methods">
+              <span class="meta-chip">Visa / Mastercard</span>
+              <span class="meta-chip">PayPal</span>
+              <span class="meta-chip">Tax / VAT Included</span>
+            </div>
+            <p>Recommended gateway: <strong>Lemon Squeezy</strong> or <strong>Gumroad</strong>. Handles global tax compliance, receipts, license keys, and secure automatic file delivery immediately after payment.</p>
+          </div>
+          <div class="payment-card india">
+            <h3>India Checkout (INR / UPI)</h3>
+            <div class="payment-methods">
+              <span class="meta-chip">UPI (GPay / PhonePe)</span>
+              <span class="meta-chip">NetBanking</span>
+              <span class="meta-chip">RuPay / Local Cards</span>
+            </div>
+            <p>Recommended gateway: <strong>Razorpay Payment Links</strong>. Fast INR checkout for Indian buyers. Pair with automated delivery or send the private download link immediately after payment confirmation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header section-header-center">
+          <div>
+            <h2>Frequently Asked Questions</h2>
+            <p>Quick answers about delivery, compatibility, and licensing.</p>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-question">
+              How do I receive the plugin after payment?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              For Global (USD) checkouts through Lemon Squeezy or Gumroad, you get a secure download link and receipt immediately by email. For India (UPI/INR) payments, follow the confirmation link or receipt email to access your private download.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">
+              Do these plugins work with AutoCAD LT?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              Compatibility varies by AutoCAD version (modern AutoCAD LT added limited AutoLISP support, while dialog/batch features often require full AutoCAD on Windows). Always check your AutoCAD edition or email us before ordering if unsure.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">
+              Where are the YouTube demo videos?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              Demo video links are being prepared and will appear directly on each plugin card once published. In the meantime, you can browse CAD tutorials on <a href="https://www.youtube.com/@aasfion" target="_blank" rel="noopener noreferrer">youtube.com/@aasfion</a>.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">
+              Can I request a custom AutoCAD plugin or team license?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              Yes. Reach out using the Contact button below with your drafting workflow details, AutoCAD version, and number of seats needed.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Need a Custom AutoCAD Tool or Support?</h2>
+            <p>Questions about compatibility, bulk licenses, or automating a specific CAD workflow? Get in touch directly.</p>
+          </div>
+          <div class="cta-actions">
+            <a id="contact-mailto" class="btn btn-primary" href="#contact">Email aasfion</a>
+            <button type="button" class="btn btn-ghost" data-copy-email>Copy Email</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; <span id="footer-year">2026</span> aasfion &middot; AutoCAD Workflow Automation</div>
+      <div class="footer-links">
+        <a href="https://www.youtube.com/@aasfion" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <button type="button" data-policy="license">License Terms</button>
+        <button type="button" data-policy="refund">Refund Policy</button>
+        <button type="button" data-copy-email>Contact</button>
+      </div>
+    </div>
   </footer>
+
+  <!-- Details / Policy / Checkout Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog" id="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title">Details</h3>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="plugins-config.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
