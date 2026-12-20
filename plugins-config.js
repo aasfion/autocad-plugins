@@ -76,7 +76,7 @@ window.PLUGINS_DATA = [
     command: "RPP",
     priceUSD: 29,
     priceINR: 1299,
-    globalCheckoutUrl: "",
+    globalCheckoutUrl: "https://test.checkout.dodopayments.com/buy/pdt_0NuVaQEuyfFnulM3ZMahS?quantity=1&redirect_url=https://aasfion.github.io%2Fautocad-plugins%2F&showDiscounts=false",
     indiaCheckoutUrl: "https://test.checkout.dodopayments.com/buy/pdt_0NuVaQEuyfFnulM3ZMahS?quantity=1&redirect_url=https://aasfion.github.io%2Fautocad-plugins%2F&showDiscounts=false",
     youtubeUrl: "",
     shortDescription:
