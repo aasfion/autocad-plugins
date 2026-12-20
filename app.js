@@ -287,7 +287,7 @@
     const priceLabel = isIndia
       ? `₹${Number(plugin.priceINR).toLocaleString("en-IN")} INR`
       : `$${plugin.priceUSD} USD`;
-    const recommendedPlatform = isIndia ? "Razorpay Payment Link" : "Lemon Squeezy / Gumroad";
+    const recommendedPlatform = isIndia ? "Instamojo" : "Lemon Squeezy / Gumroad";
 
     const mailHref = buildMailto(
       `Purchase Inquiry: ${plugin.name} (${regionLabel})`,
@@ -337,7 +337,7 @@
         <li>Refund requests for verified technical issues that cannot be resolved will be reviewed within 7 days of purchase.</li>
         <li>Because these are downloadable digital tools, refunds are generally not issued after successful use or accidental orders for unsupported versions.</li>
       </ul>
-      <p style="font-size:0.88rem;color:var(--text-muted);">Note: Adjust these terms to match your Lemon Squeezy, Gumroad, or Razorpay store policies before going live.</p>`,
+      <p style="font-size:0.88rem;color:var(--text-muted);">Note: Adjust these terms to match your Lemon Squeezy, Gumroad, or Instamojo store policies before going live.</p>`,
       true
     );
   }
