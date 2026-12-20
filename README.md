@@ -22,10 +22,10 @@ Redesigned static storefront ready for **GitHub Pages** (`https://aasfion.github
 Open **`plugins-config.js`** and edit only the values you need:
 - `priceUSD` / `priceINR` — replace placeholder prices with your real prices.
 - `globalCheckoutUrl` — paste your **Lemon Squeezy** or **Gumroad** checkout URL (USD, handles tax + secure file download).
-- `indiaCheckoutUrl` — paste your **Razorpay Payment Link** URL (INR / UPI / NetBanking).
+- `indiaCheckoutUrl` — paste your **Instamojo** product / payment link URL (INR / UPI / NetBanking with automatic file delivery).
 - `youtubeUrl` — paste the YouTube video link; the **"Watch Demo"** button automatically activates.
 
-> **Important:** Do NOT upload paid `.zip`, `.lsp`, or `.bundle` files into this public GitHub repository. Deliver paid files securely through Lemon Squeezy / Gumroad (or private download delivery after Razorpay confirmation).
+> **Important:** Do NOT upload paid `.zip`, `.lsp`, or `.bundle` files into this public GitHub repository. Deliver paid files securely through Lemon Squeezy / Gumroad (Global) or Instamojo (India).
 
 ## How to Publish to GitHub Pages (No Password Sharing Needed)
 1. Open your repository `https://github.com/aasfion/autocad-plugins` in your browser (logged in yourself), **or** use GitHub Desktop / `git push` from your terminal.
