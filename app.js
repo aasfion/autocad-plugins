@@ -210,7 +210,7 @@
 
     const demoSection = plugin.youtubeUrl
       ? `<a class="btn btn-ghost btn-sm" href="${escapeHtml(plugin.youtubeUrl)}" target="_blank" rel="noopener noreferrer">Watch YouTube Demo</a>`
-      : `<div class="callout-info">YouTube demo video for <strong>${escapeHtml(plugin.name)}</strong> will be added soon. Subscribe to <a href="${escapeHtml(config.youtubeChannelUrl)}" target="_blank" rel="noopener noreferrer">@aasfion on YouTube</a> for updates.</div>`;
+      : `<div class="callout-info">YouTube demo video for <strong>${escapeHtml(plugin.name)}</strong> will be added soon. Subscribe to <a href="${escapeHtml(config.youtubeChannelUrl)}" target="_blank" rel="noopener noreferrer">@aasfion170 on YouTube</a> for updates.</div>`;
 
     const html = `
       <div class="modal-gallery">
