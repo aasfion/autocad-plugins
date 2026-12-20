@@ -77,7 +77,7 @@ window.PLUGINS_DATA = [
     priceUSD: 29,
     priceINR: 1299,
     globalCheckoutUrl: "",
-    indiaCheckoutUrl: "https://imojo.in/1jZFZop",
+    indiaCheckoutUrl: "https://test.checkout.dodopayments.com/buy/pdt_0NuVaQEuyfFnulM3ZMahS?quantity=1&redirect_url=https://aasfion.github.io%2Fautocad-plugins%2F&showDiscounts=false",
     youtubeUrl: "",
     shortDescription:
       "Automatically generate rail posts, top/middle/bottom rails, pickets, and base plates along straight or sloped polylines.",
