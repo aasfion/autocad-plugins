@@ -23,7 +23,7 @@ window.SITE_CONFIG = {
   // Obfuscated email assembly helps reduce basic scraper spam
   contactUser: "aasfion",
   contactDomain: "gmail.com",
-  youtubeChannelUrl: "https://www.youtube.com/@aasfion",
+  youtubeChannelUrl: "https://www.youtube.com/@aasfion170",
   copyrightYear: 2026,
   defaultCompatibility: "AutoCAD Full (Windows)",
   currencyNote: "Prices shown are sample placeholders — update them in plugins-config.js before launch."
