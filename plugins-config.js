@@ -77,7 +77,7 @@ window.PLUGINS_DATA = [
     priceUSD: 29,
     priceINR: 1299,
     globalCheckoutUrl: "",
-    indiaCheckoutUrl: "",
+    indiaCheckoutUrl: "https://imojo.in/1jZFZop",
     youtubeUrl: "",
     shortDescription:
       "Automatically generate rail posts, top/middle/bottom rails, pickets, and base plates along straight or sloped polylines.",
