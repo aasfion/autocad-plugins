@@ -6,7 +6,7 @@
  *
  * Payment links:
  *   - globalCheckoutUrl : Paste your Lemon Squeezy or Gumroad checkout link (USD, cards/PayPal)
- *   - indiaCheckoutUrl  : Paste your Razorpay Payment Link (INR, UPI/NetBanking/cards)
+ *   - indiaCheckoutUrl  : Paste your Instamojo product / payment link (INR, UPI/NetBanking/cards)
  *
  * Demo videos:
  *   - youtubeUrl        : Paste a YouTube video URL (e.g. "https://youtu.be/VIDEO_ID").
@@ -14,7 +14,7 @@
  *
  * Security reminder:
  *   Do NOT host paid .zip / .lsp / .bundle files inside this public GitHub Pages repo.
- *   Deliver paid files securely through Lemon Squeezy / Gumroad (or gated delivery after Razorpay).
+ *   Deliver paid files securely through Lemon Squeezy / Gumroad (Global) or Instamojo (India).
  */
 
 window.SITE_CONFIG = {
