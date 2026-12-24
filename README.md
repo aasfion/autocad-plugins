@@ -20,12 +20,13 @@ Redesigned static storefront ready for **GitHub Pages** (`https://aasfion.github
 
 ## How to Add Prices, Payment Links & YouTube Demos
 Open **`plugins-config.js`** and edit only the values you need:
+- `visibility` — `"show"` (default if omitted) to display and sell, `"coming-soon"` to display with a **Coming Soon** badge and no buy buttons, or `"hide"` to hide the plugin completely.
 - `priceUSD` / `priceINR` — replace placeholder prices with your real prices.
-- `globalCheckoutUrl` — paste your **Lemon Squeezy** or **Gumroad** checkout URL (USD, handles tax + secure file download).
-- `indiaCheckoutUrl` — paste your **Instamojo** product / payment link URL (INR / UPI / NetBanking with automatic file delivery).
+- `globalCheckoutUrl` — paste your **Dodo Payments** (or **Gumroad**) checkout URL (USD, handles tax + secure file download).
+- `indiaCheckoutUrl` — paste your **Dodo Payments** checkout URL (INR / UPI / NetBanking with automatic file delivery).
 - `youtubeUrl` — paste the YouTube video link; the **"Watch Demo"** button automatically activates.
 
-> **Important:** Do NOT upload paid `.zip`, `.lsp`, or `.bundle` files into this public GitHub repository. Deliver paid files securely through Lemon Squeezy / Gumroad (Global) or Instamojo (India).
+> **Important:** Do NOT upload paid `.zip`, `.lsp`, or `.bundle` files into this public GitHub repository. Deliver paid files securely through Dodo Payments (Global & India) or Gumroad.
 
 ## How to Publish to GitHub Pages (No Password Sharing Needed)
 1. Open your repository `https://github.com/aasfion/autocad-plugins` in your browser (logged in yourself), **or** use GitHub Desktop / `git push` from your terminal.
