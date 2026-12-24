@@ -1,6 +1,19 @@
 (() => {
   const config = window.SITE_CONFIG || {};
-  const plugins = Array.isArray(window.PLUGINS_DATA) ? window.PLUGINS_DATA : [];
+  function getVisibility(plugin) {
+    const raw = String(plugin?.visibility ?? "show").trim().toLowerCase();
+    if (raw === "hide") return "hide";
+    if (raw === "coming-soon") return "coming-soon";
+    return "show";
+  }
+
+  function isComingSoon(plugin) {
+    return getVisibility(plugin) === "coming-soon";
+  }
+
+  const plugins = (Array.isArray(window.PLUGINS_DATA) ? window.PLUGINS_DATA : []).filter(
+    (plugin) => getVisibility(plugin) !== "hide"
+  );
   const contactEmail = `${config.contactUser || "aasfion"}@${config.contactDomain || "gmail.com"}`;
 
   const state = {
@@ -77,6 +90,9 @@
   }
 
   function renderPricingMarkup(plugin) {
+    if (isComingSoon(plugin)) {
+      return `<span class="coming-soon-price">Coming Soon</span>`;
+    }
     const usd = `<span class="price-item price-usd"><span class="price-amount">$${escapeHtml(plugin.priceUSD)}</span><span class="price-label">USD</span></span>`;
     const inr = `<span class="price-item price-inr"><span class="price-amount">&#8377;${escapeHtml(Number(plugin.priceINR).toLocaleString("en-IN"))}</span><span class="price-label">INR / UPI</span></span>`;
     if (state.region === "global") return usd;
@@ -85,6 +101,9 @@
   }
 
   function renderBuyButtons(plugin, sizeClass = "btn-sm") {
+    if (isComingSoon(plugin)) {
+      return `<div class="buy-buttons single"><button type="button" class="btn btn-subtle ${sizeClass} btn-disabled" data-action="coming-soon" data-id="${escapeHtml(plugin.id)}">Coming Soon</button></div>`;
+    }
     const globalBtn = `<button type="button" class="btn btn-primary ${sizeClass}" data-action="buy" data-id="${escapeHtml(plugin.id)}" data-region="global">Buy Global (USD)</button>`;
     const indiaBtn = `<button type="button" class="btn btn-india ${sizeClass}" data-action="buy" data-id="${escapeHtml(plugin.id)}" data-region="india">Buy India (UPI)</button>`;
     if (state.region === "global") return `<div class="buy-buttons single">${globalBtn}</div>`;
@@ -93,6 +112,11 @@
   }
 
   function renderCards() {
+    if (!plugins.length) {
+      gridEl.innerHTML = `<div class="empty-state"><p>No plugins are currently available.</p></div>`;
+      return;
+    }
+
     const list = getFilteredPlugins();
     if (!list.length) {
       gridEl.innerHTML = `
@@ -119,17 +143,21 @@
         const images = plugin.images || [];
         const currentImg = images[idx] || { src: "", alt: plugin.name };
         const hasMultiple = images.length > 1;
+        const comingSoon = isComingSoon(plugin);
+        const statusBadge = comingSoon
+          ? `<span class="badge badge-soon">Coming Soon</span>`
+          : `<span class="badge badge-paid">Paid Plugin</span>`;
         const demoBtn = plugin.youtubeUrl
           ? `<a class="btn btn-subtle btn-sm" href="${escapeHtml(plugin.youtubeUrl)}" target="_blank" rel="noopener noreferrer">Watch Demo</a>`
           : `<button type="button" class="btn btn-subtle btn-sm btn-disabled" data-action="demo-pending" data-id="${escapeHtml(plugin.id)}">Demo Soon</button>`;
 
         return `
-          <article class="plugin-card" data-plugin-id="${escapeHtml(plugin.id)}">
+          <article class="plugin-card${comingSoon ? " is-coming-soon" : ""}" data-plugin-id="${escapeHtml(plugin.id)}">
             <div class="card-media" data-action="details" data-id="${escapeHtml(plugin.id)}" role="button" tabindex="0" aria-label="View details and screenshots for ${escapeHtml(plugin.name)}">
               <img src="${escapeHtml(currentImg.src)}" alt="${escapeHtml(currentImg.alt)}" loading="lazy" />
               <div class="media-overlay-top">
                 <span class="badge badge-cat">${escapeHtml(plugin.category)}</span>
-                <span class="badge badge-paid">Paid Plugin</span>
+                ${statusBadge}
               </div>
               <span class="zoom-hint">Click to inspect</span>
               ${
@@ -212,6 +240,35 @@
       ? `<a class="btn btn-ghost btn-sm" href="${escapeHtml(plugin.youtubeUrl)}" target="_blank" rel="noopener noreferrer">Watch YouTube Demo</a>`
       : `<div class="callout-info">YouTube demo video for <strong>${escapeHtml(plugin.name)}</strong> will be added soon. Subscribe to <a href="${escapeHtml(config.youtubeChannelUrl)}" target="_blank" rel="noopener noreferrer">@aasfion170 on YouTube</a> for updates.</div>`;
 
+    const comingSoon = isComingSoon(plugin);
+    const statusBadge = comingSoon
+      ? `<span class="badge badge-soon">Coming Soon</span>`
+      : `<span class="badge badge-paid">Paid Plugin</span>`;
+    const notifyHref = buildMailto(
+      `Notify Me: ${plugin.name}`,
+      `Hi aasfion,\n\nPlease let me know when the "${plugin.name}" (${plugin.version}) AutoCAD plugin is available for purchase.\n\nThank you!`
+    );
+    const checkoutBoxHtml = comingSoon
+      ? `<div class="modal-checkout-box">
+          <div class="modal-prices">
+            <span class="coming-soon-price">Coming Soon</span>
+          </div>
+          <div class="modal-actions">
+            <a class="btn btn-ghost btn-sm" href="${escapeHtml(notifyHref)}">Notify Me by Email</a>
+          </div>
+        </div>`
+      : `<div class="modal-checkout-box">
+          <div class="modal-prices">
+            <span class="price-item price-usd"><span class="price-amount">$${escapeHtml(plugin.priceUSD)}</span><span class="price-label">USD Global</span></span>
+            <span class="price-sep">|</span>
+            <span class="price-item price-inr"><span class="price-amount">&#8377;${escapeHtml(Number(plugin.priceINR).toLocaleString("en-IN"))}</span><span class="price-label">INR / UPI</span></span>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-modal-buy="global" data-id="${escapeHtml(plugin.id)}">Buy Global (USD)</button>
+            <button type="button" class="btn btn-india btn-sm" data-modal-buy="india" data-id="${escapeHtml(plugin.id)}">Buy India (UPI)</button>
+          </div>
+        </div>`;
+
     const html = `
       <div class="modal-gallery">
         <div class="modal-main-img-wrap">
@@ -223,7 +280,7 @@
 
       <div class="modal-meta-bar">
         <span class="badge badge-cat">${escapeHtml(plugin.category)}</span>
-        <span class="badge badge-paid">Paid Plugin</span>
+        ${statusBadge}
         <span class="meta-chip">${escapeHtml(plugin.version)}</span>
         <span class="meta-chip">CMD: ${escapeHtml(plugin.command)}</span>
         <span class="meta-chip">${escapeHtml(plugin.compatibility)}</span>
@@ -239,17 +296,7 @@
 
       ${demoSection}
 
-      <div class="modal-checkout-box">
-        <div class="modal-prices">
-          <span class="price-item price-usd"><span class="price-amount">$${escapeHtml(plugin.priceUSD)}</span><span class="price-label">USD Global</span></span>
-          <span class="price-sep">|</span>
-          <span class="price-item price-inr"><span class="price-amount">&#8377;${escapeHtml(Number(plugin.priceINR).toLocaleString("en-IN"))}</span><span class="price-label">INR / UPI</span></span>
-        </div>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-primary btn-sm" data-modal-buy="global" data-id="${escapeHtml(plugin.id)}">Buy Global (USD)</button>
-          <button type="button" class="btn btn-india btn-sm" data-modal-buy="india" data-id="${escapeHtml(plugin.id)}">Buy India (UPI)</button>
-        </div>
-      </div>
+      ${checkoutBoxHtml}
     `;
 
     openModal(plugin.name, html, false);
@@ -275,6 +322,10 @@
   function handlePurchase(pluginId, region) {
     const plugin = plugins.find((p) => p.id === pluginId);
     if (!plugin) return;
+    if (isComingSoon(plugin)) {
+      showToast(`${plugin.name} is coming soon!`);
+      return;
+    }
 
     const checkoutUrl = region === "india" ? (plugin.indiaCheckoutUrl || "").trim() : (plugin.globalCheckoutUrl || "").trim();
     if (checkoutUrl) {
@@ -287,7 +338,7 @@
     const priceLabel = isIndia
       ? `₹${Number(plugin.priceINR).toLocaleString("en-IN")} INR`
       : `$${plugin.priceUSD} USD`;
-    const recommendedPlatform = isIndia ? "Instamojo" : "Lemon Squeezy / Gumroad";
+    const recommendedPlatform = isIndia ? "Dodo Payments" : "Dodo Payments / Gumroad";
 
     const mailHref = buildMailto(
       `Purchase Inquiry: ${plugin.name} (${regionLabel})`,
@@ -337,7 +388,7 @@
         <li>Refund requests for verified technical issues that cannot be resolved will be reviewed within 7 days of purchase.</li>
         <li>Because these are downloadable digital tools, refunds are generally not issued after successful use or accidental orders for unsupported versions.</li>
       </ul>
-      <p style="font-size:0.88rem;color:var(--text-muted);">Note: Adjust these terms to match your Lemon Squeezy, Gumroad, or Instamojo store policies before going live.</p>`,
+      <p style="font-size:0.88rem;color:var(--text-muted);">Note: Adjust these terms to match your Dodo Payments (or Gumroad) store policies before going live.</p>`,
       true
     );
   }
@@ -400,6 +451,9 @@
       openDetailsModal(id);
     } else if (action === "buy") {
       handlePurchase(id, actionEl.getAttribute("data-region"));
+    } else if (action === "coming-soon") {
+      const plugin = plugins.find((p) => p.id === id);
+      showToast(`${plugin ? plugin.name : "This plugin"} is coming soon! Open Details to get notified.`);
     } else if (action === "demo-pending") {
       const plugin = plugins.find((p) => p.id === id);
       showToast(`YouTube demo for ${plugin ? plugin.name : "this plugin"} coming soon!`);
@@ -475,7 +529,18 @@
   const yearEl = $("footer-year");
   if (yearEl) yearEl.textContent = String(config.copyrightYear || new Date().getFullYear());
   const pluginCountEl = $("hero-plugin-count");
-  if (pluginCountEl) pluginCountEl.textContent = `${plugins.length} Paid Tools Ready`;
+  if (pluginCountEl) {
+    const soonCount = plugins.filter(isComingSoon).length;
+    const readyCount = plugins.length - soonCount;
+    const readyLabel = `${readyCount} Paid ${readyCount === 1 ? "Tool" : "Tools"} Ready`;
+    if (soonCount === 0) {
+      pluginCountEl.textContent = readyLabel;
+    } else if (readyCount === 0) {
+      pluginCountEl.textContent = `${soonCount} ${soonCount === 1 ? "Tool" : "Tools"} Coming Soon`;
+    } else {
+      pluginCountEl.textContent = `${readyLabel} • ${soonCount} Coming Soon`;
+    }
+  }
 
   renderCategories();
   renderCards();
