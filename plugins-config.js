@@ -5,16 +5,21 @@
  * or add YouTube demo links later. No HTML changes needed.
  *
  * Payment links:
- *   - globalCheckoutUrl : Paste your Lemon Squeezy or Gumroad checkout link (USD, cards/PayPal)
- *   - indiaCheckoutUrl  : Paste your Instamojo product / payment link (INR, UPI/NetBanking/cards)
+ *   - globalCheckoutUrl : Paste your Dodo Payments (or Gumroad) checkout link (USD, cards/wallets)
+ *   - indiaCheckoutUrl  : Paste your Dodo Payments checkout link (INR, UPI/NetBanking/cards)
  *
  * Demo videos:
  *   - youtubeUrl        : Paste a YouTube video URL (e.g. "https://youtu.be/VIDEO_ID").
  *                         The "Watch Demo" button activates automatically once filled in.
  *
+ * Visibility:
+ *   - visibility        : "show"        — display and allow purchase (default if omitted)
+ *                         "coming-soon" — display card & specs with a "Coming Soon" badge (no buy buttons)
+ *                         "hide"        — completely hide the plugin from the site
+ *
  * Security reminder:
  *   Do NOT host paid .zip / .lsp / .bundle files inside this public GitHub Pages repo.
- *   Deliver paid files securely through Lemon Squeezy / Gumroad (Global) or Instamojo (India).
+ *   Deliver paid files securely through Dodo Payments (Global & India) or Gumroad.
  */
 
 window.SITE_CONFIG = {
@@ -32,6 +37,7 @@ window.SITE_CONFIG = {
 window.PLUGINS_DATA = [
   {
     id: "multi-page-print",
+    visibility: "coming-soon", // "show" "hide"
     name: "Multi Page Print",
     category: "Batch & Print",
     version: "v1.4",
@@ -70,6 +76,7 @@ window.PLUGINS_DATA = [
   },
   {
     id: "rail-post",
+    visibility: "coming-soon", // "show" "hide"
     name: "Rail Post",
     category: "Drafting & Detailing",
     version: "v1.0",
@@ -114,6 +121,7 @@ window.PLUGINS_DATA = [
   },
   {
     id: "trim-line-inside-box",
+    visibility: "coming-soon", // "show" "hide"
     name: "Trim Line Inside Box",
     category: "Drafting & Cleanup",
     version: "v1.0",
@@ -150,6 +158,7 @@ window.PLUGINS_DATA = [
   },
   {
     id: "update-title-block-multiple-file",
+    visibility: "coming-soon", // "show" "hide"
     name: "Update Title Block Multiple File",
     category: "Batch & Print",
     version: "v1.0",
@@ -187,12 +196,13 @@ window.PLUGINS_DATA = [
   },
   {
     id: "wall-and-footing",
+    visibility: "show", //"coming-soon", // "show" "hide"
     name: "Wall and Footing",
     category: "Structural",
     version: "v1.0",
     command: "GUI Dialog",
-    priceUSD: 15,
-    priceINR: 599,
+    priceUSD: 20,
+    priceINR: 1800,
     globalCheckoutUrl: "",
     indiaCheckoutUrl: "",
     youtubeUrl: "",
