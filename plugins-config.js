@@ -256,7 +256,7 @@ window.PLUGINS_DATA = [
   },
   {
     id: "wall-and-footing",
-    visibility: "show", //"coming-soon", // "show" "hide"
+    visibility: "coming-soon", //"coming-soon" "show" "hide"
     name: "Wall and Footing",
     category: "Structural",
     version: "v1.0",
