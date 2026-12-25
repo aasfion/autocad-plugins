@@ -51,11 +51,11 @@ window.PLUGINS_DATA = [
     shortDescription:
       "Quickly convert AutoCAD 3D models into aligned 2D Top, Front, Left/Right, and optional Isometric views with an interactive preview, automatic hidden lines, center marks, smart dimensions, projection symbols, and material weight calculation.",
     highlights: [
-      "• One-command 3D to 2D: Select any 3D solid, surface, mesh, or block and place aligned 2D views at a single insertion point (3DTO2D / VIEWS2D).",
-      "• Interactive Preview Dialog: Pan, zoom, switch views/standards, adjust spacing and scale, and inspect results live before inserting into ModelSpace.",
-      "• Shop-Ready Drafting Output: Automatic hidden-line removal, collinear overlap merging, center marks & centerlines, layer lineweights, and auto-scaled HIDDEN / CENTER linetypes.",
-      "• Smart Non-Overlapping Dimensions: Overall Width/Height, hole-position & step chain dimensions, plus grouped R / Ø callouts (e.g., 4x R10, 4x Ø12).",
-      "• Built-in Material & Weight Calculator: 18 engineering materials + custom density with optional drawing weight note."
+      "One-command 3D to 2D: Select any 3D solid, surface, mesh, or block and place aligned 2D views at a single insertion point (3DTO2D / VIEWS2D).",
+      "Interactive Preview Dialog: Pan, zoom, switch views/standards, adjust spacing and scale, and inspect results live before inserting into ModelSpace.",
+      "Shop-Ready Drafting Output: Automatic hidden-line removal, collinear overlap merging, center marks & centerlines, layer lineweights, and auto-scaled HIDDEN / CENTER linetypes.",
+      "Smart Non-Overlapping Dimensions: Overall Width/Height, hole-position & step chain dimensions, plus grouped R / Ø callouts (e.g., 4x R10, 4x Ø12).",
+      "Built-in Material & Weight Calculator: 18 engineering materials + custom density with optional drawing weight note."
     ],
     details:
       " 3DTO2D is a fast, practical AutoCAD plugin designed to eliminate manual FLATSHOT cleanup and repetitive 2D layout work. Select one or more 3D objects, review your aligned drawing views inside the interactive dark CAD preview viewport, tweak your settings in real time, and click your exact insertion point in ModelSpace with full OSNAP/ORTHO support. \nEvery view is generated using B-Rep curve extraction (preserving true lines, arcs, and circles), silhouette edge detection, and spatial-grid hidden-line removal. Collinear overlapping lines are automatically merged so visible edges cleanly override hidden edges with zero duplicate stacked lines. Views are organized on dedicated, plot-ready layers (2D_VISIBLE, 2D_HIDDEN, 2D_CENTER, 2D_DIMS, 2D_LABELS) with standard lineweights and automatic linetype dash scaling based on part size and LTSCALE.",
