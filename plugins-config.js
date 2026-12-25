@@ -86,7 +86,7 @@ window.PLUGINS_DATA = [
       "• Compatibility: AutoCAD 2022+ (64-bit, .NET Framework 4.8 compatible).",
     ],
     compatibility: "AutoCAD (Windows)",
-    packageFormat: "Digital Download (.zip)",
+    packageFormat: "Digital Download (.dll)",
     images: [
       {
         src: "assets/images/ui 3dto2d.png",
