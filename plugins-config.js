@@ -36,6 +36,66 @@ window.SITE_CONFIG = {
 
 window.PLUGINS_DATA = [
   {
+    id: "3d-to-2d-basic",
+    visibility: "show", // "show" "hide" "coming-soon"
+    name: "3D to 2D Views",
+    category: "View",
+    version: "v0.0",
+    command: "3DTO2D",
+    priceUSD: 20,
+    priceINR: 1800,
+    // Add your real payment URLs below when ready:
+    globalCheckoutUrl: "https://test.checkout.dodopayments.com/buy/pdt_0Nuq6MpKnOMkQg23XIDeB?quantity=1",
+    indiaCheckoutUrl: "https://test.checkout.dodopayments.com/buy/pdt_0Nuq6MpKnOMkQg23XIDeB?quantity=1",
+    youtubeUrl: "",
+    shortDescription:
+      "Quickly convert AutoCAD 3D models into aligned 2D Top, Front, Left/Right, and optional Isometric views with an interactive preview, automatic hidden lines, center marks, smart dimensions, projection symbols, and material weight calculation.",
+    highlights: [
+      "• One-command 3D to 2D: Select any 3D solid, surface, mesh, or block and place aligned 2D views at a single insertion point (3DTO2D / VIEWS2D).",
+      "• Interactive Preview Dialog: Pan, zoom, switch views/standards, adjust spacing and scale, and inspect results live before inserting into ModelSpace.",
+      "• Shop-Ready Drafting Output: Automatic hidden-line removal, collinear overlap merging, center marks & centerlines, layer lineweights, and auto-scaled HIDDEN / CENTER linetypes.",
+      "• Smart Non-Overlapping Dimensions: Overall Width/Height, hole-position & step chain dimensions, plus grouped R / Ø callouts (e.g., 4x R10, 4x Ø12).",
+      "• Built-in Material & Weight Calculator: 18 engineering materials + custom density with optional drawing weight note."
+    ],
+    details:
+      " 3DTO2D is a fast, practical AutoCAD plugin designed to eliminate manual FLATSHOT cleanup and repetitive 2D layout work. Select one or more 3D objects, review your aligned drawing views inside the interactive dark CAD preview viewport, tweak your settings in real time, and click your exact insertion point in ModelSpace with full OSNAP/ORTHO support. \nEvery view is generated using B-Rep curve extraction (preserving true lines, arcs, and circles), silhouette edge detection, and spatial-grid hidden-line removal. Collinear overlapping lines are automatically merged so visible edges cleanly override hidden edges with zero duplicate stacked lines. Views are organized on dedicated, plot-ready layers (2D_VISIBLE, 2D_HIDDEN, 2D_CENTER, 2D_DIMS, 2D_LABELS) with standard lineweights and automatic linetype dash scaling based on part size and LTSCALE.",
+    features: [
+      "• Supported 3D Entities: Solid3d, Surface, Body, Region, SubDMesh, PolyFaceMesh, PolygonMesh, 3DFace,  BlockReference, and Curve.",
+      "• Views & Projection Standards:",
+      "   • Top, Front, selectable Left or Right side view, and optional Isometric view (automatically matched to SE or SW orientation).",
+      "   • Supports Third Angle (ASME) and First Angle (ISO) layouts with matching cone-and-circles projection angle symbol.",
+      "• Drafting Geometry & Cleanup:",
+      "   • Exact B-Rep circular arcs and circles preserved (not faceted into polylines).",
+      "   • Curved-surface silhouette generation and hidden-line removal (HLR).",
+      "   • Collinear overlap merging (visible always takes priority over hidden).",
+      "   • Automatic + center marks on face-on holes and axis centerlines on edge-on holes/cylinders/counterbores.",
+      "   • Clean isometric view (hidden lines omitted on isometric).",
+      "• Dimensions & Annotations:",
+      "   • Overall Width/Height linear dimensions per orthographic view.",
+      "   • Optional hole-position & step chain dimensions on the inner tier.",
+      "   • Non-overlapping Radius (R) and Diameter (Ø) callouts with repeated feature grouping (4x R10, 4x Ø12).",
+      "   • Centered view title labels and optional Material & Weight annotation note.",
+      "• Material & Weight Calculator:",
+      "   • 18 built-in engineering materials (Steel, Stainless 304/316, Aluminum 6061, Cast Iron, Copper, Brass, Bronze, Titanium, Zinc, ABS, Nylon, PC, Acrylic, Glass, Concrete, Pine, Oak) + Custom Density.",
+      "   • Supports mm (default), cm, m, in, and ft; exact volume for Solid3d, estimated volume for meshes.",
+      "• Output & Workflow:",
+      "   • Pan/zoom interactive preview with alignment guides and insertion crosshair (Bottom-Left or Center anchor).",
+      "   • Customizable scale, view spacing, layer names, and optional Group Each View as Block.",
+      "   • Automatic plot lineweights (0.35 mm visible, 0.18 mm hidden/center/dims, 0.25 mm labels) and automatic HIDDEN/CENTER linetype scaling.",
+      "   • Remembers your dialog selections across runs within the AutoCAD session.",
+      "• Compatibility: AutoCAD 2022+ (64-bit, .NET Framework 4.8 compatible).",
+    ],
+    compatibility: "AutoCAD (Windows)",
+    packageFormat: "Digital Download (.zip)",
+    images: [
+      {
+        src: "assets/images/ui 3dto2d.png",
+        alt: "3D to 2D Views",
+        caption: "3D to 2D Views UI with preview"
+      }
+    ]
+  },
+  {
     id: "multi-page-print",
     visibility: "coming-soon", // "show" "hide"
     name: "Multi Page Print",
@@ -73,7 +133,7 @@ window.PLUGINS_DATA = [
         caption: "Multi Page Print v1.4 dialog"
       }
     ]
-  },
+  },  
   {
     id: "rail-post",
     visibility: "coming-soon", // "show" "hide"
