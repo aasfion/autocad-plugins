@@ -60,10 +60,10 @@ window.PLUGINS_DATA = [
     details:
       " 3DTO2D is a fast, practical AutoCAD plugin designed to eliminate manual FLATSHOT cleanup and repetitive 2D layout work. Select one or more 3D objects, review your aligned drawing views inside the interactive dark CAD preview viewport, tweak your settings in real time, and click your exact insertion point in ModelSpace with full OSNAP/ORTHO support. \nEvery view is generated using B-Rep curve extraction (preserving true lines, arcs, and circles), silhouette edge detection, and spatial-grid hidden-line removal. Collinear overlapping lines are automatically merged so visible edges cleanly override hidden edges with zero duplicate stacked lines. Views are organized on dedicated, plot-ready layers (2D_VISIBLE, 2D_HIDDEN, 2D_CENTER, 2D_DIMS, 2D_LABELS) with standard lineweights and automatic linetype dash scaling based on part size and LTSCALE.",
     features: [
-      "• Supported 3D Entities: Solid3d, Surface, Body, Region, SubDMesh, PolyFaceMesh, PolygonMesh, 3DFace,  BlockReference, and Curve.",
-      "• Views & Projection Standards:",
-      "   • Top, Front, selectable Left or Right side view, and optional Isometric view (automatically matched to SE or SW orientation).",
-      "   • Supports Third Angle (ASME) and First Angle (ISO) layouts with matching cone-and-circles projection angle symbol.",
+      "Supported 3D Entities: Solid3d, Surface, Body, Region, SubDMesh, PolyFaceMesh, PolygonMesh, 3DFace,  BlockReference, and Curve.",
+      "Views & Projection Standards:",
+      "\tTop, Front, selectable Left or Right side view, and optional Isometric view (automatically matched to SE or SW orientation).",
+      "\tSupports Third Angle (ASME) and First Angle (ISO) layouts with matching cone-and-circles projection angle symbol.",
       "• Drafting Geometry & Cleanup:",
       "   • Exact B-Rep circular arcs and circles preserved (not faceted into polylines).",
       "   • Curved-surface silhouette generation and hidden-line removal (HLR).",
