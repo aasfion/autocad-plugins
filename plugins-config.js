@@ -136,7 +136,7 @@ window.PLUGINS_DATA = [
   },  
   {
     id: "rail-post",
-    visibility: "show", // "show" "hide" "coming-soon"
+    visibility: "coming-soon", // "show" "hide" "coming-soon"
     name: "Rail Post",
     category: "Drafting & Detailing",
     version: "v1.0",
