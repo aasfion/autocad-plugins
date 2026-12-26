@@ -37,7 +37,7 @@ window.SITE_CONFIG = {
 window.PLUGINS_DATA = [
   {
     id: "3d-to-2d-basic",
-    visibility: "show", // "show" "hide" "coming-soon"
+    visibility: "coming-soon", // "show" "hide" "coming-soon"
     name: "3D to 2D Views",
     category: "View",
     version: "v0.0",
