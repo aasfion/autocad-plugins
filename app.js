@@ -397,7 +397,7 @@
         <li><strong>Subscriptions &amp; Trials (If Applicable):</strong> Cancel anytime before your next billing date
         via the Dodo Payments Customer Portal link in your receipt email. Canceling stops future renewals; past
         renewed periods are non-refundable unless required by law.</li>
-        <li><strong>How to Request:</strong> Email <strong>[support@yourdomain.com]</strong> with your order number,
+        <li><strong>How to Request:</strong> Email <strong>[aasfion@gmail.com]</strong> with your order number,
         product name, and issue details (with screenshots if applicable). We respond within 1–2 business days.</li>
       </ul>
       <p style="font-size:0.88rem;color:var(--text-muted);">Approved refunds are processed through Dodo Payments to
