@@ -379,16 +379,30 @@
       return;
     }
 
-    openModal(
-      "Refund & Support Policy",
+     openModal(
+      "Refund & Cancellation Policy",
       `
-      <p>We want every plugin to work smoothly in your AutoCAD workflow.</p>
+      <p>We want every plugin to work smoothly in your AutoCAD workflow. Our plugins are downloadable digital
+      software delivered immediately with a license key.</p>
       <ul class="modal-features">
-        <li>If a plugin fails to run on a supported AutoCAD version, contact us first for troubleshooting and bug fixes.</li>
-        <li>Refund requests for verified technical issues that cannot be resolved will be reviewed within 7 days of purchase.</li>
-        <li>Because these are downloadable digital tools, refunds are generally not issued after successful use or accidental orders for unsupported versions.</li>
+        <li><strong>14-Day Eligible Refunds:</strong> Refunds are offered within 14 calendar days of purchase for
+        unresolved technical issues on a supported system, duplicate charges, or accidental unactivated orders.</li>
+        <li><strong>Troubleshooting First:</strong> If a plugin fails to load or run on a supported Windows AutoCAD
+        version, contact us first so we can help troubleshoot and fix the issue.</li>
+        <li><strong>Non-Refundable Cases:</strong> Refunds are generally not issued after download/activation for
+        change of mind, feature requests not advertised on the product page, or unsupported platforms/versions listed
+        in requirements.</li>
+        <li><strong>License Revocation:</strong> Approved refunds permanently disable the associated license key, and
+        plugin files must be uninstalled.</li>
+        <li><strong>Subscriptions &amp; Trials (If Applicable):</strong> Cancel anytime before your next billing date
+        via the Dodo Payments Customer Portal link in your receipt email. Canceling stops future renewals; past
+        renewed periods are non-refundable unless required by law.</li>
+        <li><strong>How to Request:</strong> Email <strong>[support@yourdomain.com]</strong> with your order number,
+        product name, and issue details (with screenshots if applicable). We respond within 1–2 business days.</li>
       </ul>
-      <p style="font-size:0.88rem;color:var(--text-muted);">Note: Adjust these terms to match your Dodo Payments (or Gumroad) store policies before going live.</p>`,
+      <p style="font-size:0.88rem;color:var(--text-muted);">Approved refunds are processed through Dodo Payments to
+      your original payment method (typically 5–10 business days to appear). Nothing here limits statutory consumer
+      rights under applicable law.</p>`,
       true
     );
   }
