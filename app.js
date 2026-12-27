@@ -364,6 +364,24 @@
   }
 
   function openPolicyModal(type) {
+    if (type === "privacy") {
+      openModal(
+        "Privacy Policy",
+        `
+        <p><strong>Effective Date:</strong> ${escapeHtml(config.copyrightYear || new Date().getFullYear())}</p>
+        <p>aasfion respects your privacy. This website is a static catalog hosted on GitHub Pages that does not require account registration, set tracking cookies, or collect payment card details directly.</p>
+        <ul class="modal-features">
+          <li><strong>Payments &amp; Order Data:</strong> Checkout, tax invoicing, billing details, and digital product delivery are processed by <strong>Dodo Payments</strong> (acting as Merchant of Record) under their privacy policy and security standards. We do not receive or store your card or UPI credentials.</li>
+          <li><strong>Support Emails:</strong> If you email us at <strong>${escapeHtml(contactEmail)}</strong>, we use your email address and message solely to respond to your inquiry, provide technical support, or process license/refund requests.</li>
+          <li><strong>Hosting Logs:</strong> As a GitHub Pages site, standard server logs (such as IP address and browser user agent) may be processed temporarily by GitHub for security and delivery.</li>
+          <li><strong>Data Retention &amp; Deletion:</strong> We do not sell or share personal information with third parties for marketing. To request access, correction, or deletion of support emails or order-related correspondence, email <strong>${escapeHtml(contactEmail)}</strong>.</li>
+        </ul>
+        <p style="font-size:0.88rem;color:var(--text-muted);">Questions about this policy? Contact <strong>${escapeHtml(contactEmail)}</strong>.</p>`,
+        true
+      );
+      return;
+    }
+
     if (type === "license") {
       openModal(
         "License & Usage Terms",
@@ -397,7 +415,7 @@
         <li><strong>Subscriptions &amp; Trials (If Applicable):</strong> Cancel anytime before your next billing date
         via the Dodo Payments Customer Portal link in your receipt email. Canceling stops future renewals; past
         renewed periods are non-refundable unless required by law.</li>
-        <li><strong>How to Request:</strong> Email <strong>[aasfion@gmail.com]</strong> with your order number,
+        <li><strong>How to Request:</strong> Email <strong>${escapeHtml(contactEmail)}</strong> with your order number,
         product name, and issue details (with screenshots if applicable). We respond within 1–2 business days.</li>
       </ul>
       <p style="font-size:0.88rem;color:var(--text-muted);">Approved refunds are processed through Dodo Payments to
