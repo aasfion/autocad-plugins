@@ -37,7 +37,7 @@ window.SITE_CONFIG = {
 window.PLUGINS_DATA = [
   {
     id: "3d-to-2d-basic",
-    visibility: "coming-soon", // "show" "hide" "coming-soon"
+    visibility: "show", // "show" "hide" "coming-soon"
     name: "3D to 2D Views",
     category: "View",
     version: "v0.0",
@@ -45,8 +45,8 @@ window.PLUGINS_DATA = [
     priceUSD: 18,
     priceINR: 1400,
     // Add your real payment URLs below when ready:
-    globalCheckoutUrl: "https://test.checkout.dodopayments.com/buy/pdt_0Nuq6MpKnOMkQg23XIDeB?quantity=1",
-    indiaCheckoutUrl: "https://test.checkout.dodopayments.com/buy/pdt_0Nuq6MpKnOMkQg23XIDeB?quantity=1",
+    globalCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0Nv7Dr5BZsa8LdTlMevBb?quantity=1",
+    indiaCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0Nv7Dr5BZsa8LdTlMevBb?quantity=1",
     youtubeUrl: "",
     shortDescription:
       "Quickly convert AutoCAD 3D models into aligned 2D Top, Front, Left/Right, and optional Isometric views with an interactive preview, automatic hidden lines, center marks, smart dimensions, projection symbols, and material weight calculation.",
